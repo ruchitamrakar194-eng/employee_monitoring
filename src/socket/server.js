@@ -241,6 +241,12 @@ const initSocketServer = (server) => {
             }
         });
 
+        socket.on('admin:notify_employee', ({ employeeId, title, type }) => {
+            if (role === 'ADMIN' || role === 'MANAGER') {
+                io.to(`employee_${employeeId}`).emit('employee:notification', { title, type });
+            }
+        });
+
         socket.on('disconnect', () => {
             logger.info(`Socket disconnected: ${socket.id}`);
             
